@@ -43,30 +43,130 @@
   description: "Adopt a baby, care for them, collect items, hunt eggs and play mini-games."
   playstore_url: "https://play.google.com/store/apps/details?id=com.x2line.android.babyadopter.lite"
 
+- name: "Baby Adopter Dress Up"
+  category: "Games"
+  description: "Babysitting, baby care, fashion dress-up, 3D Baby Viewer and mini-games."
+  playstore_url: "https://play.google.com/store/apps/details?id=com.x2line.android.milkybaby"
+
+- name: "Baby Adopter Galaxy"
+  category: "Games"
+  description: "Adopt and care for a baby on a journey through the galaxy."
+  playstore_url: "https://play.google.com/store/apps/details?id=com.x2line.android.babyadopterspace"
+
+- name: "Baby Adopter Holidays"
+  category: "Games"
+  description: "Choose a baby girl, care for her, decorate holiday rooms and hunt eggs"
+  playstore_url: "https://play.google.com/store/apps/details?id=com.x2line.android.babyadopterholidays"
+
+- name: "Baby Adopter Pro"
+  category: "Games"
+  description: "Adopt and care for a baby, collect items, hunt eggs and play mini-games"
+  playstore_url: "https://play.google.com/store/apps/details?id=com.x2line.android.babyadopter"
+
+- name: "Baby Adopter Sea"
+  category: "Games"
+  description: "Take care of your baby while traveling together aboard a cruise ship."
+  playstore_url: "https://play.google.com/store/apps/details?id=com.x2line.android.babyadoptersea"
+
+- name: "Ballyland Code 1: Say Hello"
+  category: "Games"
+  description: "Children learn basic coding concepts and skills in a fun but educational way"
+  playstore_url: "https://play.google.com/store/apps/details?id=com.ballyland.codeandwheelie"
+
+- name: "Ballyland Code 2: Give Rotor"
+  category: "Games"
+  description: "Ballyland Code 2 teaches children basic coding concepts and skills."
+  playstore_url: "https://play.google.com/store/apps/details?id=com.ballyland.app2giverotor"
+
+- name: "Ballyland Code 3: Pick Up"
+  category: "Games"
+  description: "Ballyland Code 3 is an educational app that introduces young students to coding"
+  playstore_url: "https://play.google.com/store/apps/details?id=com.ballyland.app3pickup"
+
 - name: "Ballyland CosmoBally in Space"
   category: "Games"
   description: "Game introducing children, including those who are blind, to the solar system."
   playstore_url: "https://play.google.com/store/apps/details?id=com.ballyland.cosmobally"
 
-- name: "Blind Cricket"
+- name: "Ballyland Geluiden Match"
   category: "Games"
-  description: "An accessible cricket simulation game featuring clear commentary and intuitive gesture-based batting controls."
-  playstore_url: "https://play.google.com/store/apps/details?id=com.blindcricket.game"
+  description: "A fun, challenging, and accessible game where you have to match sounds."
+  playstore_url: "https://play.google.com/store/apps/details?id=com.ballyland.dutchsoundmatch"
+
+- name: "Ballyland Magic Plus"
+  category: "Games"
+  description: "Blind children learn to use TalkBack in a fun and accessible way"
+  playstore_url: "https://play.google.com/store/apps/details?id=com.sonokids.ballylandmagic"
+
+- name: "Ballyland Sound Match"
+  category: "Games"
+  description: "A fun, challenging and fully accessible sound-matching game for all."
+  playstore_url: "https://play.google.com/store/apps/details?id=com.ballyland.soundmatch"
+
+- name: "BattleCry: World War Game RPG"
+  category: "Games"
+  description: "CLASSIC World War text-based MMORPG with in-depth strategy"
+  playstore_url: "https://play.google.com/store/apps/details?id=com.dn.games.battlecry"
 
 - name: "Blind Cricket Black"
   category: "Games"
   description: "Highly compatible cricket game for blinds."
   playstore_url: "https://play.google.com/store/apps/details?id=com.puransoftware.blindcricketblack"
 
-- name: "Blind Drive"
+- name: "Blind Quest - Enchanted Castle"
   category: "Games"
-  description: "An intense, fast-paced, two-button arcade driving game driven by immersive 3D binaural audio."
-  playstore_url: "https://play.google.com/store/apps/details?id=com.LoFiPeople.BlindDrive"
+  description: "Blind Quest is a fantasy role-playing audiogame!"
+  playstore_url: "https://play.google.com/store/apps/details?id=com.ivproductions.blindquest"
+
+- name: "Blind Quest 1 Enchanted Castle"
+  category: "Games"
+  description: "The complete audio fantasy role-playing game, accessible to blind players."
+  playstore_url: "https://play.google.com/store/apps/details?id=com.ivproductions.blindquestfull"
+
+- name: "Blind Quest 2 The Frost Demon"
+  category: "Games"
+  description: "Fantasy adventure audio game: defeat Killyus, the Frost Demon."
+  playstore_url: "https://play.google.com/store/apps/details?id=com.ivproductions.blindquesttwofull"
+
+- name: "Blind Quest 2: The Frost Demon"
+  category: "Games"
+  description: "The stand-alone saga!"
+  playstore_url: "https://play.google.com/store/apps/details?id=com.ivproductions.blindquesttwo"
+
+- name: "Blind Quest 3 - The Ivy Queen"
+  category: "Games"
+  description: "The sequel adventure of \"The Frost Demon\""
+  playstore_url: "https://play.google.com/store/apps/details?id=com.ivproductions.blindquestthree"
+
+- name: "Blind Quest 3 The Ivy Queen"
+  category: "Games"
+  description: "Fantasy adventure audio game: escape from the Ivy Queen's prisons."
+  playstore_url: "https://play.google.com/store/apps/details?id=com.ivproductions.blindquestthreefull"
+
+- name: "Cafe Formula"
+  category: "Games"
+  description: "Manage your cafe, complete sandwich orders, earn tips, and play solitaire"
+  playstore_url: "https://play.google.com/store/apps/details?id=com.x2line.android.cafeformula"
+
+- name: "Card World: Rummy Hearts & Gin"
+  category: "Games"
+  description: "Accessible Card Game"
+  playstore_url: "https://play.google.com/store/apps/details?id=com.a11y.gin"
 
 - name: "ChessBack"
   category: "Games"
   description: "Play chess and watch tournaments online."
   playstore_url: "https://play.google.com/store/apps/details?id=vnspeak.android.chess"
+
+- name: "Clue Formula"
+  category: "Games"
+  description: "3D Mahjong puzzles with IQ-test style tiles"
+  playstore_url: "https://play.google.com/store/apps/details?id=com.x2line.android.mahjong"
+
+- name: "CosmoBally on Sonoplanet"
+  category: "Games"
+  description: "Games to Explore Sonification"
+  playstore_url: "https://play.google.com/store/apps/details?id=com.sonoplanet.games"
 
 - name: "Cricket Masters: Captain Game"
   category: "Games"
@@ -78,6 +178,16 @@
   description: "Play Farkle, Yatzy & 4 more dice games with friends. TalkBack friendly."
   playstore_url: "https://play.google.com/store/apps/details?id=com.saddlellc.diceworld"
 
+- name: "Downtown Mafia: Gang Wars Game"
+  category: "Games"
+  description: "Build Your Mafia Empire in This Classic Text-Based MMORPG Adventure"
+  playstore_url: "https://play.google.com/store/apps/details?id=com.dn.games.dtmafia"
+
+- name: "Egg Formula"
+  category: "Games"
+  description: "A match-3 puzzle game with colorful eggs, varied goals, and 125 levels"
+  playstore_url: "https://play.google.com/store/apps/details?id=com.x2line.android.eggformula"
+
 - name: "Endless Tales - RPG"
   category: "Games"
   description: "RPG Endless, Evolutive & Immersive"
@@ -88,15 +198,35 @@
   description: "Conquer Europe in a turn-based strategy and tactics war game"
   playstore_url: "https://play.google.com/store/apps/details?id=com.igindis.europeempire2027"
 
+- name: "Eymerich The Demon"
+  category: "Games"
+  description: "Accessible audio game: inquisitor Nicolas Eymerich against the Devil."
+  playstore_url: "https://play.google.com/store/apps/details?id=com.AssociazioneAudiogames.EymerichIlDemone"
+
 - name: "FantacyCricket"
   category: "Games"
   description: "Audio cricket for blind players. Bat and bowl by vibration, sound and touch."
   playstore_url: "https://play.google.com/store/apps/details?id=com.fantacycricket.game"
 
+- name: "Farm 3xb: Accessible"
+  category: "Games"
+  description: "Come join us and plant, fish, and take care of the animals."
+  playstore_url: "https://play.google.com/store/apps/details?id=com.my.fazendinha33xb"
+
 - name: "Frequency Missing"
   category: "Games"
   description: "A little adventure game that can be played using sound only."
   playstore_url: "https://play.google.com/store/apps/details?id=se.his.frequency.missing"
+
+- name: "Game World: Accessible Games"
+  category: "Games"
+  description: "Nine accessible games for blind, low-vision and sighted players."
+  playstore_url: "https://play.google.com/store/apps/details?id=com.a11y.cats"
+
+- name: "Girl Magic Adopter"
+  category: "Games"
+  description: "Nurture a virtual daughter: dress, feed, play, and unlock rewards!"
+  playstore_url: "https://play.google.com/store/apps/details?id=com.x2line.android.littlegirlmagic"
 
 - name: "Glory Frontline"
   category: "Games"
@@ -113,6 +243,21 @@
   description: "Play real-time hand cricket multiplayer and team battles."
   playstore_url: "https://play.google.com/store/apps/details?id=com.labs.handcricket"
 
+- name: "Hell Hunter 1 Anti-Nomen"
+  category: "Games"
+  description: "Horror audio game: hunt Dracula and fight real-time battles by ear alone."
+  playstore_url: "https://play.google.com/store/apps/details?id=com.ivproductions.hellhunterfull"
+
+- name: "Hell Hunter 2 Damned Soul"
+  category: "Games"
+  description: "Horror audio game: Elyon returns to Transylvania to slay Dracula."
+  playstore_url: "https://play.google.com/store/apps/details?id=com.ivproductions.hellhunter2full"
+
+- name: "Idle Crafting Kingdom"
+  category: "Games"
+  description: "Automate your production, manage your resources and earn lots of cash!"
+  playstore_url: "https://play.google.com/store/apps/details?id=com.MetalPop.CraftingKingdom"
+
 - name: "Latin America Empire"
   category: "Games"
   description: "Lead your Latin empire in an empire building turn based strategy war game"
@@ -128,20 +273,50 @@
   description: "Lead nations in epic warfare. Strategy, diplomacy, and conquest!"
   playstore_url: "https://play.google.com/store/apps/details?id=com.igindis.meegame.middleeastempire"
 
+- name: "Nono Blocks Formula"
+  category: "Games"
+  description: "Nonogram logic puzzle. Your goal is to fill the entire grid correctly."
+  playstore_url: "https://play.google.com/store/apps/details?id=com.x2line.android.nonoformula"
+
 - name: "Orange Tree"
   category: "Games"
   description: "Orange Tree is a fruit tree care game for people who like to run a virtual farm."
   playstore_url: "https://play.google.com/store/apps/details?id=com.x2line.android.orangetree"
+
+- name: "OSM 27 - Football Manager game"
+  category: "Games"
+  description: "Be a football manager. Be the coach in this mobile soccer manager game."
+  playstore_url: "https://play.google.com/store/apps/details?id=com.gamebasics.osm"
+
+- name: "Planet Formula"
+  category: "Games"
+  description: "Match planets, complete varied goals, and play through 125 levels"
+  playstore_url: "https://play.google.com/store/apps/details?id=com.x2line.android.planetformula"
 
 - name: "RAD: Rise After Destruction"
   category: "Games"
   description: "RAD is a ROLE game of turn-based fighting."
   playstore_url: "https://play.google.com/store/apps/details?id=paconcio.rad"
 
+- name: "Scout Legend"
+  category: "Games"
+  description: "Choose your scout, earn points and buy scout clothing and camping gear."
+  playstore_url: "https://play.google.com/store/apps/details?id=com.x2line.android.scoutlegend"
+
+- name: "Sherlock Mysteries"
+  category: "Games"
+  description: "Solve Victorian mysteries like Sherlock Holmes."
+  playstore_url: "https://play.google.com/store/apps/details?id=com.sherlockmysteries"
+
 - name: "Sonar Islands"
   category: "Games"
   description: "The real adventures are in your head (phones)."
   playstore_url: "https://play.google.com/store/apps/details?id=eu.mentalhome.sonarislands"
+
+- name: "Stay Still, Squeaky!"
+  category: "Games"
+  description: "An accessible audio story. Play with paint and mud without getting dirty!"
+  playstore_url: "https://play.google.com/store/apps/details?id=com.ballyland.staystillsqueaky"
 
 - name: "TableEx"
   category: "Games"
