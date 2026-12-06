@@ -21,7 +21,7 @@
     {% if include.app.apk_url %}
       <li>
         <a href="{{ include.app.apk_url }}" target="_blank" rel="noopener">
-          Download {{ include.app.name }} Direct APK
+          Download {{ include.app.name }} Direct APK{% if include.app['size'] %} ({{ include.app['size'] }}){% endif %}
         </a>
       </li>
     {% endif %}
