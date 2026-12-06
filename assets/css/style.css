@@ -159,6 +159,17 @@ li {
 
 .card-actions {
     border-left-color: #66B2FF;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+}
+
+.share-app-btn,
+.card-actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
 }
 
 .share-app-btn {
