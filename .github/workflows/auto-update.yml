@@ -2,10 +2,9 @@ name: Auto Update GitHub APKs
 
 on:
   schedule:
-    # रोज़ रात 12:00 बजे (IST) अपने आप चलेगा
-    - cron: '30 18 * * *'
+    # रोज़ सुबह 6:47 बजे (IST) ऑफ-पीक समय पर चलेगा
+    - cron: '17 1 * * *'
   workflow_dispatch:
-    # इससे आप जब चाहें खुद बटन दबाकर भी इसे चला सकते हैं
 
 permissions:
   contents: write
@@ -23,6 +22,8 @@ jobs:
           python-version: '3.11'
 
       - name: Run APK Updater Script
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python assets/scripts/update_apps.py
 
       - name: Commit and push if updated
