@@ -9,9 +9,11 @@ document.addEventListener("DOMContentLoaded", function () {
   let appsData = [];
   let activeFilter = "all";
   let showAllExplicitly = false;
-  const jsonUrl = window.SEARCH_JSON_URL || "/search.json";
+  let searchTimer = null;
 
-  // Helper: Category folder map for accurate share URLs from search results
+  const jsonUrl = window.SEARCH_JSON_URL || "/search.json";
+  const siteBaseUrl = (window.SITE_BASE_URL || (window.location.origin + "/")).replace(/\/?$/, "/");
+
   const categorySlugMap = {
     "Games": "games/",
     "OCR": "optical-character-recognition/",
@@ -30,7 +32,7 @@ document.addEventListener("DOMContentLoaded", function () {
       .replace(/^-+|-+$/g, "");
   }
 
-  // Global Share Handler (works on both category pages and search results)
+  // Global Share Handler
   document.addEventListener("click", function (e) {
     const btn = e.target.closest(".share-app-btn");
     if (!btn) return;
@@ -60,7 +62,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (!searchInput || !resultsEl) return;
 
-  // Load search.json and sort A-Z
   fetch(jsonUrl)
     .then(function (response) { return response.json(); })
     .then(function (data) {
@@ -106,7 +107,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const query = searchInput.value.trim();
     const qLower = query.toLowerCase();
 
-    // Keep clean only if query is empty, filter is 'all', and user hasn't clicked 'All Apps'
     if (!query && activeFilter === "all" && !showAllExplicitly) {
       resultsEl.innerHTML = "";
       statusEl.textContent = "";
@@ -121,7 +121,6 @@ document.addEventListener("DOMContentLoaded", function () {
         (activeFilter === "playstore" && hasPlayStore(app));
 
       if (!matchesFilter) return false;
-
       if (!query) return true;
 
       return (
@@ -155,7 +154,7 @@ document.addEventListener("DOMContentLoaded", function () {
       (matches.length === 1 ? " app found" : " apps found") +
       filterLabel + ":";
 
-    const baseSiteUrl = window.location.origin + window.location.pathname.replace(/\/[^\/]*$/, "/");
+    const fragment = document.createDocumentFragment();
 
     matches.forEach(function (app) {
       const article = document.createElement("article");
@@ -196,7 +195,7 @@ document.addEventListener("DOMContentLoaded", function () {
         a.href = app.apk_url;
         a.target = "_blank";
         a.rel = "noopener";
-        a.textContent = "Download " + app.name + " Direct APK";
+        a.textContent = "Download " + app.name + " Direct APK" + (app.size ? " (" + app.size + ")" : "");
         li.appendChild(a);
         ul.appendChild(li);
       }
@@ -214,7 +213,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
       }
 
-      // Share & Report Broken Link actions
       const actionLi = document.createElement("li");
       actionLi.className = "card-actions";
 
@@ -226,7 +224,7 @@ document.addEventListener("DOMContentLoaded", function () {
       shareBtn.setAttribute("data-app-name", app.name);
       shareBtn.setAttribute("data-app-desc", app.description || "");
       const catFolder = categorySlugMap[app.category] || "";
-      shareBtn.setAttribute("data-app-url", baseSiteUrl + catFolder + "#" + slugify(app.name));
+      shareBtn.setAttribute("data-app-url", siteBaseUrl + catFolder + "#" + slugify(app.name));
 
       const reportLink = document.createElement("a");
       const subject = encodeURIComponent("Broken Link Report: " + app.name);
@@ -236,27 +234,36 @@ document.addEventListener("DOMContentLoaded", function () {
       reportLink.textContent = "Report Broken Link";
 
       actionLi.appendChild(shareBtn);
-      actionLi.appendChild(document.createTextNode(" "));
       actionLi.appendChild(reportLink);
       ul.appendChild(actionLi);
 
       article.appendChild(ul);
-      resultsEl.appendChild(article);
-
-      const hr = document.createElement("hr");
-      resultsEl.appendChild(hr);
+      fragment.appendChild(article);
+      fragment.appendChild(document.createElement("hr"));
     });
+
+    resultsEl.appendChild(fragment);
   }
 
-  // Text Input Event
+  // Debounced input for smoother TalkBack announcements
   searchInput.addEventListener("input", function () {
+    clearTimeout(searchTimer);
     if (!searchInput.value.trim() && activeFilter === "all") {
       showAllExplicitly = false;
     }
-    runSearchAndFilter();
+    searchTimer = setTimeout(runSearchAndFilter, 150);
   });
 
-  // Filter Buttons Event
+  // Dismiss mobile keyboard on Enter so screen reader focus moves smoothly to results
+  searchInput.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      clearTimeout(searchTimer);
+      runSearchAndFilter();
+      searchInput.blur();
+    }
+  });
+
   filterBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
       activeFilter = this.getAttribute("data-filter") || "all";
@@ -272,7 +279,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // Voice Search Setup (Web Speech API)
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (SpeechRecognition && voiceBtn) {
     voiceBtn.hidden = false;
