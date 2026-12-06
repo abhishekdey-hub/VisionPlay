@@ -2,15 +2,12 @@ import glob
 import json
 import os
 import re
+import urllib.error
 import urllib.request
 
 RELEASE_CACHE = {}
 
-def get_latest_release(repo):
-    if repo in RELEASE_CACHE:
-        return RELEASE_CACHE[repo]
-
-    url = f"https://api.github.com/repos/{repo}/releases/latest"
+def github_get(url):
     headers = {
         "User-Agent": "VisionPlay-AutoUpdater",
         "Accept": "application/vnd.github+json"
@@ -21,9 +18,27 @@ def get_latest_release(repo):
 
     req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=15) as response:
-        data = json.loads(response.read().decode("utf-8"))
-        RELEASE_CACHE[repo] = data
-        return data
+        return json.loads(response.read().decode("utf-8"))
+
+def get_latest_release(repo):
+    if repo in RELEASE_CACHE:
+        return RELEASE_CACHE[repo]
+
+    latest_url = f"https://api.github.com/repos/{repo}/releases/latest"
+    try:
+        data = github_get(latest_url)
+    except urllib.error.HTTPError as err:
+        if err.code == 404:
+            # Fallback if the repo only marks releases as pre-release
+            releases = github_get(f"https://api.github.com/repos/{repo}/releases?per_page=1")
+            if not releases:
+                raise
+            data = releases[0]
+        else:
+            raise
+
+    RELEASE_CACHE[repo] = data
+    return data
 
 def format_size(size_bytes):
     mb = round(size_bytes / (1024 * 1024))
@@ -79,7 +94,6 @@ def update_yaml_file(filepath):
                     tag = release.get("tag_name", "").lstrip("vV")
                     assets = release.get("assets", [])
 
-                    # 1. Version अपडेट करें
                     if tag:
                         for idx in range(block_start, block_end):
                             if re.match(r'^  version:', lines[idx]):
@@ -88,7 +102,6 @@ def update_yaml_file(filepath):
                                     lines[idx] = new_line
                                     updated = True
 
-                    # 2. मल्टी-डाउनलोड (downloads:) लिस्ट वाले ऐप्स (Jieshuo, OpenEVV, SpeechFlow TTS)
                     if has_downloads:
                         idx = block_start
                         while idx < block_end:
@@ -126,8 +139,6 @@ def update_yaml_file(filepath):
                                 idx = item_end
                             else:
                                 idx += 1
-
-                    # 3. सिंगल apk_url वाले ऐप्स (Aru, SandFly, eSpeak, Parroglott, Smartvoice)
                     else:
                         apk_asset = find_matching_apk(assets, asset_match, exclude_words)
                         if tag and apk_asset:
