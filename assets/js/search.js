@@ -174,7 +174,6 @@ document.addEventListener("DOMContentLoaded", function () {
       const meta = document.createElement("p");
       meta.className = "app-meta";
       let metaHTML = "<strong>Category:</strong> " + app.category;
-      if (app.size) metaHTML += " | <strong>File Size:</strong> " + app.size;
       if (app.version) metaHTML += " | <strong>APK Version:</strong> " + app.version;
       meta.innerHTML = metaHTML;
       article.appendChild(meta);
