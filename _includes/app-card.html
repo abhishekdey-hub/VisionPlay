@@ -41,6 +41,15 @@
     <li class="card-actions">
       <button 
         type="button" 
+        class="fav-app-btn" 
+        data-app-name="{{ include.app.name | escape }}" 
+        aria-pressed="false"
+        aria-label="Save {{ include.app.name }} to Favorites"
+      >
+        Save to Favorites
+      </button>
+      <button 
+        type="button" 
         class="share-app-btn" 
         data-app-name="{{ include.app.name | escape }}" 
         data-app-desc="{{ include.app.description | escape }}"
