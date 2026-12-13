@@ -1,5 +1,8 @@
 <article class="app-card" id="{{ include.app.name | slugify }}">
-  <h3>{% if include.index %}{{ include.index }}. {% endif %}{{ include.app.name }}</h3>
+  <h3>
+    {% if include.index %}{{ include.index }}. {% endif %}{{ include.app.name }}
+    {% if include.app.new %}<span class="new-badge">New</span>{% endif %}
+  </h3>
   
   <p class="app-meta">
     <strong>Category:</strong> {{ include.app.category }}
