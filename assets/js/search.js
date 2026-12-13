@@ -32,7 +32,6 @@ document.addEventListener("DOMContentLoaded", function () {
       .replace(/^-+|-+$/g, "");
   }
 
-  // Global Share Handler
   document.addEventListener("click", function (e) {
     const btn = e.target.closest(".share-app-btn");
     if (!btn) return;
@@ -117,6 +116,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const matches = appsData.filter(function (app) {
       const matchesFilter =
         activeFilter === "all" ||
+        (activeFilter === "new" && Boolean(app.new)) ||
         (activeFilter === "apk" && hasDirectApk(app)) ||
         (activeFilter === "playstore" && hasPlayStore(app));
 
@@ -138,6 +138,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (clearBtn) clearBtn.hidden = false;
 
     const filterLabel =
+      activeFilter === "new" ? " (New Arrivals)" :
       activeFilter === "apk" ? " (Direct APK)" :
       activeFilter === "playstore" ? " (Play Store)" :
       (showAllExplicitly && !query ? " (All Apps A–Z)" : "");
@@ -161,7 +162,13 @@ document.addEventListener("DOMContentLoaded", function () {
       article.className = "app-card";
 
       const title = document.createElement("h3");
-      title.textContent = app.name;
+      title.textContent = app.name + " ";
+      if (app.new) {
+        const badge = document.createElement("span");
+        badge.className = "new-badge";
+        badge.textContent = "New";
+        title.appendChild(badge);
+      }
       article.appendChild(title);
 
       const meta = document.createElement("p");
@@ -245,7 +252,6 @@ document.addEventListener("DOMContentLoaded", function () {
     resultsEl.appendChild(fragment);
   }
 
-  // Debounced input for smoother TalkBack announcements
   searchInput.addEventListener("input", function () {
     clearTimeout(searchTimer);
     if (!searchInput.value.trim() && activeFilter === "all") {
@@ -254,7 +260,6 @@ document.addEventListener("DOMContentLoaded", function () {
     searchTimer = setTimeout(runSearchAndFilter, 150);
   });
 
-  // Dismiss mobile keyboard on Enter so screen reader focus moves smoothly to results
   searchInput.addEventListener("keydown", function (e) {
     if (e.key === "Enter") {
       e.preventDefault();
