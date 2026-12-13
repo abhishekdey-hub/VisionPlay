@@ -313,10 +313,22 @@
   description: "The real adventures are in your head (phones)."
   playstore_url: "https://play.google.com/store/apps/details?id=eu.mentalhome.sonarislands"
 
+- name: "Sonic Carrom"
+  category: "Games"
+  description: "Accessible carrom for blind and sighted players. Play by sound, AI or online."
+  playstore_url: "https://play.google.com/store/apps/details?id=com.atheetech.soniccarrom"
+  new: true
+
 - name: "Stay Still, Squeaky!"
   category: "Games"
   description: "An accessible audio story. Play with paint and mud without getting dirty!"
   playstore_url: "https://play.google.com/store/apps/details?id=com.ballyland.staystillsqueaky"
+
+- name: "Sudoku Escale: Large Print"
+  category: "Games"
+  description: "Large print sudoku with zoom, TalkBack and animated scenes that take you away"
+  playstore_url: "https://play.google.com/store/apps/details?id=fr.laloutredigitale.sudokuescale"
+  new: true
 
 - name: "TableEx"
   category: "Games"
