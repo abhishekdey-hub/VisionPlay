@@ -193,11 +193,30 @@ li {
     align-items: center;
 }
 
+.fav-app-btn,
 .share-app-btn,
 .card-actions a {
     display: inline-flex;
     align-items: center;
     min-height: 40px;
+}
+
+.fav-app-btn {
+    background-color: #121212;
+    border: 2px solid #00FFCC;
+    border-radius: 6px;
+    padding: 6px 12px;
+    color: #00FFCC;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.fav-app-btn.saved {
+    background-color: #FFCC00;
+    border-color: #FFCC00;
+    color: #121212;
 }
 
 .share-app-btn {
