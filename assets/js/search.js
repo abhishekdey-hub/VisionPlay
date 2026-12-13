@@ -6,6 +6,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const clearBtn = document.getElementById("clear-search-btn");
   const resultsEl = document.getElementById("search-results");
 
+  const FAVORITES_KEY = "visionplay_favorites";
   let appsData = [];
   let activeFilter = "all";
   let showAllExplicitly = false;
@@ -32,6 +33,84 @@ document.addEventListener("DOMContentLoaded", function () {
       .replace(/^-+|-+$/g, "");
   }
 
+  function getFavorites() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]");
+      return Array.isArray(saved) ? saved : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveFavorites(list) {
+    try {
+      localStorage.setItem(FAVORITES_KEY, JSON.stringify(list));
+    } catch (e) {
+      console.error("Could not save favorites:", e);
+    }
+  }
+
+  function isFavorite(appName) {
+    return getFavorites().includes(appName);
+  }
+
+  function updateFavoriteButtonUI(btn, appName, saved) {
+    btn.classList.toggle("saved", saved);
+    btn.setAttribute("aria-pressed", saved ? "true" : "false");
+    btn.textContent = saved ? "Saved ★" : "Save to Favorites";
+    btn.setAttribute(
+      "aria-label",
+      saved ? "Remove " + appName + " from Favorites" : "Save " + appName + " to Favorites"
+    );
+  }
+
+  function syncAllFavoriteButtons() {
+    const favs = getFavorites();
+    document.querySelectorAll(".fav-app-btn").forEach(function (btn) {
+      const name = btn.getAttribute("data-app-name");
+      if (name) {
+        updateFavoriteButtonUI(btn, name, favs.includes(name));
+      }
+    });
+  }
+
+  // Sync static category page buttons on initial load
+  syncAllFavoriteButtons();
+
+  // Global Favorite Toggle Handler
+  document.addEventListener("click", function (e) {
+    const favBtn = e.target.closest(".fav-app-btn");
+    if (!favBtn) return;
+
+    const appName = favBtn.getAttribute("data-app-name");
+    if (!appName) return;
+
+    let favs = getFavorites();
+    let savedNow = false;
+
+    if (favs.includes(appName)) {
+      favs = favs.filter(function (item) { return item !== appName; });
+      savedNow = false;
+    } else {
+      favs.push(appName);
+      savedNow = true;
+    }
+
+    saveFavorites(favs);
+    syncAllFavoriteButtons();
+
+    if (statusEl) {
+      statusEl.textContent = savedNow
+        ? appName + " added to Saved Apps (" + favs.length + " total)."
+        : appName + " removed from Saved Apps (" + favs.length + " remaining).";
+    }
+
+    if (activeFilter === "saved") {
+      runSearchAndFilter();
+    }
+  });
+
+  // Global Share Handler
   document.addEventListener("click", function (e) {
     const btn = e.target.closest(".share-app-btn");
     if (!btn) return;
@@ -105,6 +184,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function runSearchAndFilter() {
     const query = searchInput.value.trim();
     const qLower = query.toLowerCase();
+    const favs = getFavorites();
 
     if (!query && activeFilter === "all" && !showAllExplicitly) {
       resultsEl.innerHTML = "";
@@ -116,6 +196,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const matches = appsData.filter(function (app) {
       const matchesFilter =
         activeFilter === "all" ||
+        (activeFilter === "saved" && favs.includes(app.name)) ||
         (activeFilter === "new" && Boolean(app.new)) ||
         (activeFilter === "apk" && hasDirectApk(app)) ||
         (activeFilter === "playstore" && hasPlayStore(app));
@@ -138,15 +219,20 @@ document.addEventListener("DOMContentLoaded", function () {
     if (clearBtn) clearBtn.hidden = false;
 
     const filterLabel =
+      activeFilter === "saved" ? " (Saved Apps)" :
       activeFilter === "new" ? " (New Arrivals)" :
       activeFilter === "apk" ? " (Direct APK)" :
       activeFilter === "playstore" ? " (Play Store)" :
       (showAllExplicitly && !query ? " (All Apps A–Z)" : "");
 
     if (matches.length === 0) {
-      statusEl.textContent = query
-        ? 'No apps found matching "' + query + '"' + filterLabel + "."
-        : "No apps found for this filter.";
+      if (activeFilter === "saved" && !query) {
+        statusEl.textContent = "You have no saved apps yet. Tap 'Save to Favorites' on any app card to bookmark it.";
+      } else {
+        statusEl.textContent = query
+          ? 'No apps found matching "' + query + '"' + filterLabel + "."
+          : "No apps found for this filter.";
+      }
       return;
     }
 
@@ -156,6 +242,7 @@ document.addEventListener("DOMContentLoaded", function () {
       filterLabel + ":";
 
     const fragment = document.createDocumentFragment();
+    const favs = getFavorites();
 
     matches.forEach(function (app) {
       const article = document.createElement("article");
@@ -222,6 +309,12 @@ document.addEventListener("DOMContentLoaded", function () {
       const actionLi = document.createElement("li");
       actionLi.className = "card-actions";
 
+      const favBtn = document.createElement("button");
+      favBtn.type = "button";
+      favBtn.className = "fav-app-btn";
+      favBtn.setAttribute("data-app-name", app.name);
+      updateFavoriteButtonUI(favBtn, app.name, favs.includes(app.name));
+
       const shareBtn = document.createElement("button");
       shareBtn.type = "button";
       shareBtn.className = "share-app-btn";
@@ -239,6 +332,7 @@ document.addEventListener("DOMContentLoaded", function () {
       reportLink.setAttribute("aria-label", "Report broken link for " + app.name);
       reportLink.textContent = "Report Broken Link";
 
+      actionLi.appendChild(favBtn);
       actionLi.appendChild(shareBtn);
       actionLi.appendChild(reportLink);
       ul.appendChild(actionLi);
