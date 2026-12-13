@@ -23,7 +23,7 @@ a {
 }
 
 /* Keyboard and Screen Reader Focus Styles */
-a:focus, a:hover, input:focus, button:focus {
+a:focus, a:hover, input:focus, button:focus, select:focus, textarea:focus {
     text-decoration: underline;
     outline: 3px solid #00FFCC;
     outline-offset: 2px;
@@ -64,6 +64,34 @@ a:focus, a:hover, input:focus, button:focus {
 
 #app-search-input::placeholder {
     color: #AAAAAA;
+}
+
+/* Submit Form Inputs */
+#submit-app-form input[type="text"],
+#submit-app-form input[type="url"],
+#submit-app-form select,
+#submit-app-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 15px;
+    font-size: 16px;
+    font-family: inherit;
+    background-color: #121212;
+    color: #FFFFFF;
+    border: 2px solid #00FFCC;
+    border-radius: 6px;
+    margin-top: 4px;
+}
+
+#submit-app-form input::placeholder,
+#submit-app-form textarea::placeholder {
+    color: #AAAAAA;
+}
+
+#submit-status {
+    margin-top: 12px;
+    font-weight: bold;
+    color: #00FFCC;
 }
 
 .voice-btn {
