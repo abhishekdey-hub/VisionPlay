@@ -6,7 +6,16 @@ keywords: accessibility, visually impaired, games, screen readers, tts, ocr, too
 language: en
 ---
 
-{% assign total_apps = site.data.games.size | plus: site.data.ocr.size | plus: site.data.screen_readers.size | plus: site.data.tts.size | plus: site.data.tools.size | plus: site.data.vision.size %}
+{% assign all_store_apps = "" | split: "" %}
+{% if site.data.games %}{% assign all_store_apps = all_store_apps | concat: site.data.games %}{% endif %}
+{% if site.data.ocr %}{% assign all_store_apps = all_store_apps | concat: site.data.ocr %}{% endif %}
+{% if site.data.screen_readers %}{% assign all_store_apps = all_store_apps | concat: site.data.screen_readers %}{% endif %}
+{% if site.data.tts %}{% assign all_store_apps = all_store_apps | concat: site.data.tts %}{% endif %}
+{% if site.data.tools %}{% assign all_store_apps = all_store_apps | concat: site.data.tools %}{% endif %}
+{% if site.data.vision %}{% assign all_store_apps = all_store_apps | concat: site.data.vision %}{% endif %}
+
+{% assign total_apps = all_store_apps.size %}
+{% assign new_apps = all_store_apps | where: "new", true | sort_natural: "name" %}
 
 {% include category-menu.html %}
 
@@ -19,6 +28,34 @@ Curated accessibility apps, screen readers, TTS engines, and audio games for vis
 </p>
 
 {% include search-box.html %}
+
+{% if new_apps.size > 0 %}
+---
+
+## New Arrivals &amp; Recent Updates ({{ new_apps.size }})
+
+<ul>
+  {% for app in new_apps %}
+    {% assign cat_path = "/" %}
+    {% case app.category %}
+      {% when "Games" %}{% assign cat_path = "/games/" %}
+      {% when "OCR" %}{% assign cat_path = "/optical-character-recognition/" %}
+      {% when "Screen Readers" %}{% assign cat_path = "/screen-readers/" %}
+      {% when "Text-to-Speech" %}{% assign cat_path = "/text-to-speech/" %}
+      {% when "Tools" %}{% assign cat_path = "/tools/" %}
+      {% when "Vision" %}{% assign cat_path = "/vision/" %}
+    {% endcase %}
+    <li>
+      <a href="{{ cat_path | relative_url }}#{{ app.name | slugify }}">
+        <strong>{{ app.name }}</strong>
+      </a>
+      <span class="new-badge">New</span>
+      <br>
+      <span class="app-meta"><strong>Category:</strong> {{ app.category }}</span> — {{ app.description }}
+    </li>
+  {% endfor %}
+</ul>
+{% endif %}
 
 ---
 
