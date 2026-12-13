@@ -321,3 +321,16 @@ hr {
 .category-accordion ul {
     margin-top: 15px;
 }
+
+/* New Arrival Badge */
+.new-badge {
+    display: inline-block;
+    background-color: #FFCC00;
+    color: #121212;
+    font-size: 0.75em;
+    font-weight: bold;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: 8px;
+    vertical-align: middle;
+}
