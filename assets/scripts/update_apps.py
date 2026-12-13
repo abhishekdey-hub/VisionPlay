@@ -1,3 +1,4 @@
+import datetime
 import glob
 import json
 import os
@@ -6,6 +7,7 @@ import urllib.error
 import urllib.request
 
 RELEASE_CACHE = {}
+NEW_BADGE_DAYS = 14  # कितने दिनों तक 'New' बैज दिखेगा
 
 def github_get(url):
     headers = {
@@ -29,7 +31,6 @@ def get_latest_release(repo):
         data = github_get(latest_url)
     except urllib.error.HTTPError as err:
         if err.code == 404:
-            # Fallback if the repo only marks releases as pre-release
             releases = github_get(f"https://api.github.com/repos/{repo}/releases?per_page=1")
             if not releases:
                 raise
@@ -56,12 +57,62 @@ def find_matching_apk(assets, asset_match=None, exclude_words=None):
             return asset
     return None
 
+def set_new_flag(block_lines, today_str):
+    has_new = any(re.match(r'^  new:', l) for l in block_lines)
+    has_date = any(re.match(r'^  added_date:', l) for l in block_lines)
+
+    new_lines = []
+    for l in block_lines:
+        if re.match(r'^  new:', l):
+            new_lines.append('  new: true\n')
+        elif re.match(r'^  added_date:', l):
+            new_lines.append(f'  added_date: "{today_str}"\n')
+        else:
+            new_lines.append(l)
+
+    if not has_new:
+        new_lines.append('  new: true\n')
+    if not has_date:
+        new_lines.append(f'  added_date: "{today_str}"\n')
+    return new_lines
+
+def expire_old_new_flag(block_lines, today_date):
+    added_date_str = None
+    has_new_true = False
+
+    for l in block_lines:
+        if re.match(r'^  new:\s*true', l):
+            has_new_true = True
+        m_date = re.match(r'^  added_date:\s*"([^"]+)"', l)
+        if m_date:
+            added_date_str = m_date.group(1)
+
+    if not has_new_true or not added_date_str:
+        return block_lines, False
+
+    try:
+        added_dt = datetime.date.fromisoformat(added_date_str)
+        if (today_date - added_dt).days >= NEW_BADGE_DAYS:
+            cleaned = [
+                l for l in block_lines
+                if not re.match(r'^  new:', l) and not re.match(r'^  added_date:', l)
+            ]
+            return cleaned, True
+    except ValueError:
+        pass
+
+    return block_lines, False
+
 def update_yaml_file(filepath):
     with open(filepath, "r", encoding="utf-8") as f:
         lines = f.readlines()
 
+    today_date = datetime.date.today()
+    today_str = today_date.isoformat()
     updated = False
+    output_lines = []
     i = 0
+
     while i < len(lines):
         if lines[i].startswith("- name:"):
             block_start = i
@@ -69,7 +120,8 @@ def update_yaml_file(filepath):
             while block_end < len(lines) and not lines[block_end].startswith("- name:"):
                 block_end += 1
 
-            block = lines[block_start:block_end]
+            block = list(lines[block_start:block_end])
+            block_changed = False
             repo = None
             asset_match = None
             exclude_words = []
@@ -95,28 +147,28 @@ def update_yaml_file(filepath):
                     assets = release.get("assets", [])
 
                     if tag:
-                        for idx in range(block_start, block_end):
-                            if re.match(r'^  version:', lines[idx]):
+                        for idx in range(len(block)):
+                            if re.match(r'^  version:', block[idx]):
                                 new_line = f'  version: "{tag}"\n'
-                                if lines[idx] != new_line:
-                                    lines[idx] = new_line
-                                    updated = True
+                                if block[idx] != new_line:
+                                    block[idx] = new_line
+                                    block_changed = True
 
                     if has_downloads:
-                        idx = block_start
-                        while idx < block_end:
-                            if re.match(r'^\s*-\s*label:', lines[idx]):
+                        idx = 0
+                        while idx < len(block):
+                            if re.match(r'^\s*-\s*label:', block[idx]):
                                 item_end = idx + 1
-                                while item_end < block_end and not re.match(r'^\s*-\s*label:', lines[item_end]) and lines[item_end].startswith("    "):
+                                while item_end < len(block) and not re.match(r'^\s*-\s*label:', block[item_end]) and block[item_end].startswith("    "):
                                     item_end += 1
 
                                 sub_match = None
                                 sub_exclude = []
                                 for s_idx in range(idx, item_end):
-                                    m_sub = re.match(r'^\s*github_asset_match:\s*"([^"]+)"', lines[s_idx])
+                                    m_sub = re.match(r'^\s*github_asset_match:\s*"([^"]+)"', block[s_idx])
                                     if m_sub:
                                         sub_match = m_sub.group(1).lower()
-                                    m_sub_ex = re.match(r'^\s*github_exclude_match:\s*"([^"]+)"', lines[s_idx])
+                                    m_sub_ex = re.match(r'^\s*github_exclude_match:\s*"([^"]+)"', block[s_idx])
                                     if m_sub_ex:
                                         sub_exclude = [w.strip().lower() for w in m_sub_ex.group(1).split(",") if w.strip()]
 
@@ -126,16 +178,16 @@ def update_yaml_file(filepath):
                                         sub_size = format_size(sub_apk["size"])
                                         sub_url = sub_apk["browser_download_url"]
                                         for s_idx in range(idx, item_end):
-                                            if re.match(r'^\s*-\s*label:', lines[s_idx]):
-                                                new_label = re.sub(r'\(\d+\s*MB\)', f'({sub_size})', lines[s_idx])
-                                                if lines[s_idx] != new_label:
-                                                    lines[s_idx] = new_label
-                                                    updated = True
-                                            elif re.match(r'^\s*url:', lines[s_idx]):
+                                            if re.match(r'^\s*-\s*label:', block[s_idx]):
+                                                new_label = re.sub(r'\(\d+\s*MB\)', f'({sub_size})', block[s_idx])
+                                                if block[s_idx] != new_label:
+                                                    block[s_idx] = new_label
+                                                    block_changed = True
+                                            elif re.match(r'^\s*url:', block[s_idx]):
                                                 new_url_line = f'      url: "{sub_url}"\n'
-                                                if lines[s_idx] != new_url_line:
-                                                    lines[s_idx] = new_url_line
-                                                    updated = True
+                                                if block[s_idx] != new_url_line:
+                                                    block[s_idx] = new_url_line
+                                                    block_changed = True
                                 idx = item_end
                             else:
                                 idx += 1
@@ -144,28 +196,43 @@ def update_yaml_file(filepath):
                         if tag and apk_asset:
                             new_size = format_size(apk_asset["size"])
                             new_url = apk_asset["browser_download_url"]
-                            for idx in range(block_start, block_end):
-                                if re.match(r'^  size:', lines[idx]):
+                            for idx in range(len(block)):
+                                if re.match(r'^  size:', block[idx]):
                                     new_line = f'  size: "{new_size}"\n'
-                                    if lines[idx] != new_line:
-                                        lines[idx] = new_line
-                                        updated = True
-                                elif re.match(r'^  apk_url:', lines[idx]):
+                                    if block[idx] != new_line:
+                                        block[idx] = new_line
+                                        block_changed = True
+                                elif re.match(r'^  apk_url:', block[idx]):
                                     new_line = f'  apk_url: "{new_url}"\n'
-                                    if lines[idx] != new_line:
-                                        lines[idx] = new_line
-                                        updated = True
+                                    if block[idx] != new_line:
+                                        block[idx] = new_line
+                                        block_changed = True
 
                 except Exception as e:
                     print(f"Skipping {repo} due to error: {e}")
 
+            if block_changed:
+                # नया वर्ज़न मिलने पर अपने आप 'New' बैज और आज की तारीख लगाएगा
+                trailing_blanks = []
+                while block and block[-1].strip() == "":
+                    trailing_blanks.append(block.pop())
+                block = set_new_flag(block, today_str) + trailing_blanks
+                updated = True
+            else:
+                # 14 दिन पुराने हो चुके 'New' बैज को अपने आप हटाएगा
+                block, expired = expire_old_new_flag(block, today_date)
+                if expired:
+                    updated = True
+
+            output_lines.extend(block)
             i = block_end
         else:
+            output_lines.append(lines[i])
             i += 1
 
     if updated:
         with open(filepath, "w", encoding="utf-8") as f:
-            f.writelines(lines)
+            f.writelines(output_lines)
         print(f"Updated: {filepath}")
 
 if __name__ == "__main__":
