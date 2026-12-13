@@ -34,27 +34,9 @@ Curated accessibility apps, screen readers, TTS engines, and audio games for vis
 
 ## New Arrivals &amp; Recent Updates ({{ new_apps.size }})
 
-<ul>
-  {% for app in new_apps %}
-    {% assign cat_path = "/" %}
-    {% case app.category %}
-      {% when "Games" %}{% assign cat_path = "/games/" %}
-      {% when "OCR" %}{% assign cat_path = "/optical-character-recognition/" %}
-      {% when "Screen Readers" %}{% assign cat_path = "/screen-readers/" %}
-      {% when "Text-to-Speech" %}{% assign cat_path = "/text-to-speech/" %}
-      {% when "Tools" %}{% assign cat_path = "/tools/" %}
-      {% when "Vision" %}{% assign cat_path = "/vision/" %}
-    {% endcase %}
-    <li>
-      <a href="{{ cat_path | relative_url }}#{{ app.name | slugify }}">
-        <strong>{{ app.name }}</strong>
-      </a>
-      <span class="new-badge">New</span>
-      <br>
-      <span class="app-meta"><strong>Category:</strong> {{ app.category }}</span> — {{ app.description }}
-    </li>
-  {% endfor %}
-</ul>
+{% for app in new_apps %}
+  {% include app-card.html app=app index=forloop.index %}
+{% endfor %}
 {% endif %}
 
 ---
