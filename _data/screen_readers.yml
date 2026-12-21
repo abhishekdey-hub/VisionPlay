@@ -12,11 +12,11 @@
   category: "Screen Readers"
   description: "Aru Screen Reader is a lightweight and ultra-fast screen reader designed specifically for Android devices. Built with a primary focus on speed and instant responsiveness, Aru ensures zero lag while navigating your phone, making daily smartphone usage smooth and effortless for blind and visually impaired users."
   size: "7 MB"
-  version: "2.20"
-  apk_url: "https://github.com/leandro-benitez/aru-versiones/releases/download/v2.20/aru-2.20-release.apk"
+  version: "2.21"
+  apk_url: "https://github.com/leandro-benitez/aru-versiones/releases/download/v2.21/aru-2.21-release.apk"
   github_repo: "leandro-benitez/aru-versiones"
   new: true
-  added_date: "2026-12-20"
+  added_date: "2026-12-21"
 
 - name: "Duy Gör Ekran Okuyucu (HearSee Screen Reader)"
   category: "Screen Readers"
