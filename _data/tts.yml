@@ -80,10 +80,27 @@
   apk_url: "https://github.com/Mudb0y/Parroglott/releases/download/v0.3.0/Parroglott-0.3.0.apk"
   github_repo: "Mudb0y/Parroglott"
 
+- name: "Phonon"
+  category: "Text-to-Speech"
+  description: "Offline Phonon speech for TalkBack and Android apps."
+  size: ""
+  version: "2.0.7"
+  apk_url: "https://github.com/OnjLouis/phononAndroid/releases/download/v2.0.7/Phonon-Android-2.0.7.apk"
+  github_repo: "OnjLouis/phononAndroid"
+  new: true
+  added_date: "2026-12-21"
+
 - name: "RHVoice"
   category: "Text-to-Speech"
   description: "A free, fast, and open-source speech synthesizer that works flawlessly on low-end devices."
   playstore_url: "https://play.google.com/store/apps/details?id=com.github.olga_yakovleva.rhvoice.android"
+
+- name: "Smart TTS"
+  category: "Text-to-Speech"
+  description: "Text to speech engine that reads every language in its own natural voice."
+  playstore_url: "https://play.google.com/store/apps/details?id=com.blindworldhub.smarttts"
+  new: true
+  added_date: "2026-12-21"
 
 - name: "Smartvoice"
   category: "Text-to-Speech"
@@ -92,6 +109,16 @@
   version: "5.1.2"
   apk_url: "https://github.com/poretsky/SmartVoice5/releases/download/v5.1.2/SmartVoice-5.1.2.apk"
   github_repo: "poretsky/SmartVoice5"
+
+- name: "SmartVoice.TJ🇹🇯"
+  category: "Text-to-Speech"
+  description: "Free multilingual Text-to-Speech engine with automatic language switching, downloadable Microsoft, Google and Vocalizer voices, offline support, and custom pronunciation rules."
+  size: ""
+  version: "5.2.116-TJ"
+  apk_url: "https://github.com/UMEDJON12/smartvoice-tj-updates/releases/download/v5.2.116-TJ/SmartVoice-5.2.116-TJ.apk"
+  github_repo: "UMEDJON12/smartvoice-tj-updates"
+  new: true
+  added_date: "2026-12-21"
 
 - name: "SpeechFlow TTS"
   category: "Text-to-Speech"
@@ -123,6 +150,13 @@
   category: "Text-to-Speech"
   description: "High-speed multilingual Text-to-Speech engine and smart accessibility hub."
   playstore_url: "https://play.google.com/store/apps/details?id=com.techassistantforblind.vajratts"
+
+- name: "Vinyas TTS"
+  category: "Text-to-Speech"
+  description: "Vinyas TTS: Seamless language routing for all TTS engines."
+  playstore_url: "https://play.google.com/store/apps/details?id=com.shuklatech.voicerouter"
+  new: true
+  added_date: "2026-12-21"
 
 - name: "Vocalizer Voices"
   category: "Text-to-Speech"
