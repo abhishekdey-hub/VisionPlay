@@ -114,11 +114,11 @@
   category: "Text-to-Speech"
   description: "Free multilingual Text-to-Speech engine with automatic language switching, downloadable Microsoft, Google and Vocalizer voices, offline support, and custom pronunciation rules."
   size: "97 MB"
-  version: "5.2.116-TJ"
-  apk_url: "https://github.com/UMEDJON12/smartvoice-tj-updates/releases/download/v5.2.116-TJ/SmartVoice-5.2.116-TJ.apk"
+  version: "5.2.118-TJ"
+  apk_url: "https://github.com/UMEDJON12/smartvoice-tj-updates/releases/download/v5.2.118-TJ/SmartVoice-5.2.118-TJ.apk"
   github_repo: "UMEDJON12/smartvoice-tj-updates"
   new: true
-  added_date: "2026-12-22"
+  added_date: "2026-12-23"
 
 - name: "SpeechFlow TTS"
   category: "Text-to-Speech"
