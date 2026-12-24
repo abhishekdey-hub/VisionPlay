@@ -84,11 +84,11 @@
   category: "Text-to-Speech"
   description: "Offline Phonon speech for TalkBack and Android apps."
   size: "135 MB"
-  version: "2.0.7"
-  apk_url: "https://github.com/OnjLouis/phononAndroid/releases/download/v2.0.7/Phonon-Android-2.0.7.apk"
+  version: "2.0.9"
+  apk_url: "https://github.com/OnjLouis/phononAndroid/releases/download/v2.0.9/Phonon-Android-2.0.9.apk"
   github_repo: "OnjLouis/phononAndroid"
   new: true
-  added_date: "2026-12-22"
+  added_date: "2026-12-24"
 
 - name: "RHVoice"
   category: "Text-to-Speech"
