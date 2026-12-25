@@ -84,11 +84,11 @@
   category: "Text-to-Speech"
   description: "Offline Phonon speech for TalkBack and Android apps."
   size: "135 MB"
-  version: "2.0.9"
-  apk_url: "https://github.com/OnjLouis/phononAndroid/releases/download/v2.0.9/Phonon-Android-2.0.9.apk"
+  version: "2.0.10"
+  apk_url: "https://github.com/OnjLouis/phononAndroid/releases/download/v2.0.10/Phonon-Android-2.0.10.apk"
   github_repo: "OnjLouis/phononAndroid"
   new: true
-  added_date: "2026-12-24"
+  added_date: "2026-12-25"
 
 - name: "RHVoice"
   category: "Text-to-Speech"
@@ -114,11 +114,11 @@
   category: "Text-to-Speech"
   description: "Free multilingual Text-to-Speech engine with automatic language switching, downloadable Microsoft, Google and Vocalizer voices, offline support, and custom pronunciation rules."
   size: "97 MB"
-  version: "5.2.118-TJ"
-  apk_url: "https://github.com/UMEDJON12/smartvoice-tj-updates/releases/download/v5.2.118-TJ/SmartVoice-5.2.118-TJ.apk"
+  version: "5.2.120-TJ"
+  apk_url: "https://github.com/UMEDJON12/smartvoice-tj-updates/releases/download/v5.2.120-TJ/SmartVoice-5.2.120-TJ.apk"
   github_repo: "UMEDJON12/smartvoice-tj-updates"
   new: true
-  added_date: "2026-12-23"
+  added_date: "2026-12-25"
 
 - name: "SpeechFlow TTS"
   category: "Text-to-Speech"
