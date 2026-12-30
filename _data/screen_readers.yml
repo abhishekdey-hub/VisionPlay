@@ -65,6 +65,13 @@
   description: "Powerful screen reader: custom gestures, braille, AI image descriptions & more"
   playstore_url: "https://play.google.com/store/apps/details?id=eu.appsuite.talkforward"
 
+- name: "Vidente: Screen Reader"
+  category: "Screen Readers"
+  description: "Screen reader for blind people: speech, gestures, camera and voice commands."
+  playstore_url: "https://play.google.com/store/apps/details?id=com.vidente.app"
+  new: true
+  added_date: "2026-12-30"
+
 - name: "Vinyas Screen Reader"
   category: "Screen Readers"
   description: "A screen reader that speaks the screen aloud for blind and low-vision users."
