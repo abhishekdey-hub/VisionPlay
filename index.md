@@ -15,7 +15,7 @@ language: en
 {% if site.data.vision %}{% assign all_store_apps = all_store_apps | concat: site.data.vision %}{% endif %}
 
 {% assign total_apps = all_store_apps.size %}
-{% assign new_apps = all_store_apps | where: "new", true | sort_natural: "name" %}
+{% assign new_apps = all_store_apps | where: "new", true | sort: "added_date" | reverse %}
 
 {% include category-menu.html %}
 
