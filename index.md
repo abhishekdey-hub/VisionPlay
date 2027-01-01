@@ -17,15 +17,15 @@ language: en
 {% assign total_apps = all_store_apps.size %}
 {% assign new_apps = all_store_apps | where: "new", true | sort: "added_date" | reverse %}
 
-{% include category-menu.html %}
-
 # VisionPlay
 
 Curated accessibility apps, screen readers, TTS engines, and audio games for visually impaired and blind users—collected from trusted sources and official app stores.
 
 <p class="store-stats" role="status">
-  <strong>Store Overview:</strong> 6 Categories, {{ total_apps }} Accessible Apps
+  <strong>Store Overview:</strong> 6 Categories, {{ total_apps }} Accessible Apps | <strong>Last Updated:</strong> {{ site.time | date: "%b %d, %Y" }}
 </p>
+
+{% include category-menu.html %}
 
 {% include search-box.html %}
 
@@ -34,9 +34,13 @@ Curated accessibility apps, screen readers, TTS engines, and audio games for vis
 
 ## New Arrivals &amp; Recent Updates ({{ new_apps.size }})
 
-{% for app in new_apps %}
+{% for app in new_apps limit:10 %}
   {% include app-card.html app=app index=forloop.index %}
 {% endfor %}
+
+{% if new_apps.size > 10 %}
+<p>Showing the 10 most recent updates. Use the <strong>New Arrivals</strong> filter in the search bar above to view all {{ new_apps.size }} new apps.</p>
+{% endif %}
 {% endif %}
 
 ---
