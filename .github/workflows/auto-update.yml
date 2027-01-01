@@ -2,8 +2,8 @@ name: Auto Update GitHub APKs
 
 on:
   schedule:
-    # रोज़ सुबह 6:47 बजे (IST) ऑफ-पीक समय पर चलेगा
-    - cron: '17 1 * * *'
+    # रोज़ सुबह 4:00 बजे (IST) पर चलेगा (22:30 UTC)
+    - cron: '30 22 * * *'
   workflow_dispatch:
 
 permissions:
