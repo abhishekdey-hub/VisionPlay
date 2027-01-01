@@ -9,6 +9,7 @@ import urllib.request
 RELEASE_CACHE = {}
 NEW_BADGE_DAYS = 14  # कितने दिनों तक 'New' बैज दिखेगा
 
+
 def github_get(url):
     headers = {
         "User-Agent": "VisionPlay-AutoUpdater",
@@ -21,6 +22,7 @@ def github_get(url):
     req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=15) as response:
         return json.loads(response.read().decode("utf-8"))
+
 
 def get_latest_release(repo):
     if repo in RELEASE_CACHE:
@@ -41,9 +43,11 @@ def get_latest_release(repo):
     RELEASE_CACHE[repo] = data
     return data
 
+
 def format_size(size_bytes):
     mb = round(size_bytes / (1024 * 1024))
     return f"{max(1, mb)} MB"
+
 
 def find_matching_apk(assets, asset_match=None, exclude_words=None):
     for asset in assets:
@@ -56,6 +60,7 @@ def find_matching_apk(assets, asset_match=None, exclude_words=None):
                 continue
             return asset
     return None
+
 
 def set_new_flag(block_lines, today_str):
     has_new = any(re.match(r'^  new:', l) for l in block_lines)
@@ -70,11 +75,15 @@ def set_new_flag(block_lines, today_str):
         else:
             new_lines.append(l)
 
+    if new_lines and not new_lines[-1].endswith("\n"):
+        new_lines[-1] += "\n"
+
     if not has_new:
         new_lines.append('  new: true\n')
     if not has_date:
         new_lines.append(f'  added_date: "{today_str}"\n')
     return new_lines
+
 
 def expire_old_new_flag(block_lines, today_date):
     added_date_str = None
@@ -102,6 +111,7 @@ def expire_old_new_flag(block_lines, today_date):
         pass
 
     return block_lines, False
+
 
 def update_yaml_file(filepath):
     with open(filepath, "r", encoding="utf-8") as f:
@@ -234,6 +244,7 @@ def update_yaml_file(filepath):
         with open(filepath, "w", encoding="utf-8") as f:
             f.writelines(output_lines)
         print(f"Updated: {filepath}")
+
 
 if __name__ == "__main__":
     for yml_file in sorted(glob.glob("_data/*.yml")):
