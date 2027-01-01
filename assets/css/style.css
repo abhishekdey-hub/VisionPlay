@@ -322,16 +322,6 @@ hr {
     display: none;
 }
 
-.category-accordion summary::before {
-    content: "▶ ";
-    display: inline-block;
-    margin-right: 8px;
-}
-
-.category-accordion[open] summary::before {
-    content: "▼ ";
-}
-
 .category-accordion summary:focus {
     outline: 3px solid #00FFCC;
     outline-offset: 2px;
