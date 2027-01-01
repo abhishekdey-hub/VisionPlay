@@ -33,6 +33,18 @@ document.addEventListener("DOMContentLoaded", function () {
       .replace(/^-+|-+$/g, "");
   }
 
+  function formatDate(dateStr) {
+    if (!dateStr) return "";
+    const parts = dateStr.split("-");
+    if (parts.length !== 3) return dateStr;
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const year = parts[0];
+    const monthIndex = parseInt(parts[1], 10) - 1;
+    const day = parts[2];
+    if (monthIndex < 0 || monthIndex > 11) return dateStr;
+    return months[monthIndex] + " " + day + ", " + year;
+  }
+
   function getFavorites() {
     try {
       const saved = JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]");
@@ -50,14 +62,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  function isFavorite(appName) {
-    return getFavorites().includes(appName);
-  }
-
   function updateFavoriteButtonUI(btn, appName, saved) {
     btn.classList.toggle("saved", saved);
     btn.setAttribute("aria-pressed", saved ? "true" : "false");
-    btn.textContent = saved ? "Saved ★" : "Save to Favorites";
+    btn.textContent = saved ? "Saved" : "Save to Favorites";
     btn.setAttribute(
       "aria-label",
       saved ? "Remove " + appName + " from Favorites" : "Save " + appName + " to Favorites"
@@ -211,7 +219,28 @@ document.addEventListener("DOMContentLoaded", function () {
       );
     });
 
+    if (activeFilter === "new") {
+      matches.sort(function (a, b) {
+        const dateA = a.added_date || "";
+        const dateB = b.added_date || "";
+        if (dateA !== dateB) {
+          return dateB.localeCompare(dateA);
+        }
+        return (a.name || "").localeCompare(b.name || "", undefined, { sensitivity: "base" });
+      });
+    }
+
     renderResults(matches, query);
+  }
+
+  function appendMetaItem(parent, label, value, addSeparator) {
+    if (addSeparator) {
+      parent.appendChild(document.createTextNode(" | "));
+    }
+    const strong = document.createElement("strong");
+    strong.textContent = label + ":";
+    parent.appendChild(strong);
+    parent.appendChild(document.createTextNode(" " + value));
   }
 
   function renderResults(matches, query) {
@@ -260,13 +289,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
       const meta = document.createElement("p");
       meta.className = "app-meta";
-      let metaHTML = "<strong>Category:</strong> " + app.category;
-      if (app.version) metaHTML += " | <strong>APK Version:</strong> " + app.version;
-      meta.innerHTML = metaHTML;
+      appendMetaItem(meta, "Category", app.category || "", false);
+      if (app.version) {
+        appendMetaItem(meta, "APK Version", app.version, true);
+      }
+      if (app.added_date) {
+        appendMetaItem(meta, "Updated", formatDate(app.added_date), true);
+      }
       article.appendChild(meta);
 
       const desc = document.createElement("p");
-      desc.textContent = app.description;
+      desc.textContent = app.description || "";
       article.appendChild(desc);
 
       const ul = document.createElement("ul");
