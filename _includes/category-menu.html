@@ -1,9 +1,9 @@
 <nav aria-label="Store Navigation">
   <details class="category-accordion">
     <summary><strong>Browse Store &amp; Categories — Tap to Show/Hide</strong></summary>
-    
+
     <ul>
-      {% unless page.url == '/' %}
+      {% unless page.url == '/' or page.url == '/index.html' %}
         <li><a href="{{ '/' | relative_url }}">Home (VisionPlay)</a></li>
       {% endunless %}
 
