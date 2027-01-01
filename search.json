@@ -18,6 +18,7 @@ layout: null
     "size": {{ app['size'] | jsonify }},
     "version": {{ app.version | jsonify }},
     "new": {{ app.new | jsonify }},
+    "added_date": {{ app.added_date | jsonify }},
     "playstore_url": {{ app.playstore_url | jsonify }},
     "apk_url": {{ app.apk_url | jsonify }},
     "downloads": {{ app.downloads | jsonify }}
