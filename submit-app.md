@@ -3,13 +3,14 @@ layout: default
 title: Submit an App - VisionPlay
 description: Suggest an accessible Android app, screen reader, TTS engine, or audio game to be added to VisionPlay.
 permalink: /submit-app/
+language: en
 ---
-
-{% include category-menu.html %}
 
 # Submit an App to VisionPlay
 
 Know an accessible Android app, screen reader, TTS voice engine, or audio game that helps blind and visually impaired users? Fill out the form below to suggest it for VisionPlay.
+
+{% include category-menu.html %}
 
 <form id="submit-app-form" class="search-section" aria-label="Submit an Application">
   <p>
@@ -52,20 +53,45 @@ Know an accessible Android app, screen reader, TTS voice engine, or audio game t
 document.getElementById("submit-app-form").addEventListener("submit", function (e) {
   e.preventDefault();
 
-  var name = document.getElementById("sub-app-name").value.trim();
+  var name = document.getElementById("sub-app-name").value.trim().replace(/\s+/g, " ");
   var category = document.getElementById("sub-app-category").value;
   var url = document.getElementById("sub-app-url").value.trim();
-  var desc = document.getElementById("sub-app-desc").value.trim();
+  var desc = document.getElementById("sub-app-desc").value.trim().replace(/\s+/g, " ");
   var sender = document.getElementById("sub-sender-name").value.trim() || "A VisionPlay User";
+
+  var safeName = name.replace(/"/g, '\\"');
+  var safeDesc = desc.replace(/"/g, '\\"');
+
+  var now = new Date();
+  var today =
+    now.getFullYear() + "-" +
+    String(now.getMonth() + 1).padStart(2, "0") + "-" +
+    String(now.getDate()).padStart(2, "0");
+
+  var yamlEntry =
+    '- name: "' + safeName + '"\n' +
+    '  category: "' + category + '"\n' +
+    '  description: "' + safeDesc + '"\n';
+
+  if (url.indexOf("play.google.com") !== -1) {
+    yamlEntry += '  playstore_url: "' + url + '"\n';
+  } else {
+    yamlEntry += '  apk_url: "' + url + '"\n';
+    var ghMatch = url.match(/^https?:\/\/github\.com\/([^\/]+\/[^\/]+)/i);
+    if (ghMatch && ghMatch[1]) {
+      yamlEntry += '  github_repo: "' + ghMatch[1] + '"\n';
+    }
+  }
+
+  yamlEntry +=
+    '  new: true\n' +
+    '  added_date: "' + today + '"';
 
   var subject = "New App Submission for VisionPlay: " + name;
   var body =
     "Hi Abhishek,\n\n" +
     "I would like to suggest a new app for VisionPlay:\n\n" +
-    "- name: \"" + name + "\"\n" +
-    "  category: \"" + category + "\"\n" +
-    "  description: \"" + desc.replace(/"/g, '\\"') + "\"\n" +
-    "  url: \"" + url + "\"\n\n" +
+    yamlEntry + "\n\n" +
     "Submitted by: " + sender;
 
   document.getElementById("submit-status").textContent = "Opening your email app with the pre-filled submission...";
