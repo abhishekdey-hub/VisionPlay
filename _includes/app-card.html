@@ -7,6 +7,7 @@
   <p class="app-meta">
     <strong>Category:</strong> {{ include.app.category }}
     {% if include.app.version %} | <strong>APK Version:</strong> {{ include.app.version }}{% endif %}
+    {% if include.app.added_date %} | <strong>Updated:</strong> {{ include.app.added_date | date: "%b %d, %Y" }}{% endif %}
   </p>
 
   <p>{{ include.app.description }}</p>
