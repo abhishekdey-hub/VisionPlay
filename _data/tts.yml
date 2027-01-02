@@ -114,11 +114,11 @@
   category: "Text-to-Speech"
   description: "SmartVoice Classic build focused on Vocalizer Expressive voices and dedicated Vocalizer support, designed for users relying on Vocalizer speech data."
   size: "33 MB"
-  version: "5.1.2.5"
-  apk_url: "https://github.com/abhishekdey-hub/SmartVoice-Releases/releases/download/v5.1.2.5/SmartVoice-Classic-5.1.2.5-classic.apk"
+  version: "5.1.2.6"
+  apk_url: "https://github.com/abhishekdey-hub/SmartVoice-Releases/releases/download/v5.1.2.6/SmartVoice-Classic-5.1.2.6-classic.apk"
   github_repo: "abhishekdey-hub/SmartVoice-Releases"
   new: true
-  added_date: "2026-12-31"
+  added_date: "2027-01-02"
 
 - name: "SmartVoice.TJ🇹🇯"
   category: "Text-to-Speech"
